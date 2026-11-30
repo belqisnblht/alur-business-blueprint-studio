@@ -41,11 +41,11 @@ import {
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Sistem Manajemen Toko — Kayu Story Gift" },
+      { title: "Sistem Manajemen Toko — Kayu Story" },
       {
         name: "description",
         content:
-          "Panel ERP manajemen operasional internal Kayu Story Gift: pesanan, studio desain grafis, workshop produksi, ekspedisi & keuangan.",
+          "Panel manajemen operasional internal Kayu Story: pesanan, studio desain grafis, workshop produksi, ekspedisi & keuangan.",
       },
     ],
   }),
@@ -160,22 +160,21 @@ export function AdminPage() {
 
       {/* Internal Management Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col bg-sidebar p-5 text-sidebar-foreground md:flex">
-        <div className="flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-sidebar-primary text-sm font-bold text-sidebar-primary-foreground shadow-xs">
-            KSG
-          </span>
-          <div>
-            <div className="font-display text-base font-bold text-sidebar-primary leading-tight">
-              Kayu Story Gift
-            </div>
-            <div className="text-[10px] text-sidebar-foreground/70">
-              Sistem Manajemen Toko
-            </div>
+        <Link to="/" className="flex flex-col gap-1.5 group" title="Kembali ke Beranda">
+          <div className="rounded-xl bg-card/95 p-2 shadow-xs border border-sidebar-border/40 inline-flex items-center justify-center">
+            <img
+              src="/kayu-story-logo.png"
+              alt="Kayu Story"
+              className="h-8 w-auto object-contain transition group-hover:scale-105"
+            />
           </div>
-        </div>
+          <div className="text-[10px] text-sidebar-primary uppercase font-bold tracking-wider px-1">
+            Sistem Manajemen Toko
+          </div>
+        </Link>
 
         {/* Navigation Modules */}
-        <nav className="mt-8 space-y-1.5 flex-1">
+        <nav className="mt-2.5 space-y-1.5 flex-1">
           {[
             { id: "overview", label: "Dashboard Penjualan", icon: BarChart3 },
             { id: "orders", label: "Manajemen Pesanan", icon: Package },

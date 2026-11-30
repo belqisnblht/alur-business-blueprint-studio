@@ -81,14 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Kayu Story Gift" },
-      { name: "description", content: "Solusi proses bisnis Kayu Story Gift" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Kayu Story Gift" },
-      { property: "og:description", content: "Solusi proses bisnis Kayu Story Gift" },
+      { title: "Kayu Story — Every Wood Tells a Story" },
+      { name: "description", content: "Studio kerajinan kado kayu personal berbasis di Malang. Spinning Box foto kayu putar berlampu LED hangat dan charger Type-C." },
+      { name: "author", content: "Kayu Story" },
+      { property: "og:title", content: "Kayu Story — Every Wood Tells a Story" },
+      { property: "og:description", content: "Kado foto kayu putar personal dengan lampu LED hangat dan charger modern Type-C." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -98,6 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Manrope:wght@400;600;700&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
     ],
   }),
   shellComponent: RootShell,

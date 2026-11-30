@@ -2,45 +2,35 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import {
   products,
-  moments,
   rupiah,
   getStoredReviews,
   PROMO_EXPIRY,
   type KSGReview,
 } from "@/lib/ksg-data";
-import { BpmnWorkflowView } from "@/components/BpmnWorkflowView";
 import {
   ArrowRight,
-  Sparkles,
   ShoppingBag,
   Star,
-  CheckCircle2,
-  Truck,
-  Heart,
-  ShieldCheck,
-  Search,
-  ExternalLink,
-  Layers,
-  ChevronRight,
-  User,
-  Package,
   Check,
-  ZoomIn,
+  Search,
   Play,
   Instagram,
   RotateCcw,
   Zap,
   Clock,
+  ShieldCheck,
+  Truck,
+  Heart,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Kayu Story — Every Wood Tells a Story · Toko Kado Kayu Kustom" },
+      { title: "Kayu Story — Every Wood Tells a Story · Studio Kado Kayu Personal" },
       {
         name: "description",
         content:
-          "Official Store Kayu Story: Spinning Box Premium & Spinning Box Lite. Kotak foto kayu ukir putar dengan lampu LED dan charger Type-C.",
+          "Studio kado foto kayu putar personal: Spinning Box Premium (Kayu Pinus Solid) & Spinning Box Lite. Lampu LED hangat, charger Type-C, dan gratis cetak 16 foto.",
       },
     ],
   }),
@@ -51,8 +41,6 @@ export function HomePage() {
   const navigate = useNavigate();
   const [trackCode, setTrackCode] = useState("");
   const [reviews, setReviews] = useState<KSGReview[]>([]);
-  const [showDocModal, setShowDocModal] = useState(false);
-  const [showLineupModal, setShowLineupModal] = useState(false);
 
   useEffect(() => {
     setReviews(getStoredReviews());
@@ -70,19 +58,23 @@ export function HomePage() {
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground flex flex-col">
-      {/* Top Banner */}
+      {/* Top Editorial Announcement Bar */}
       <div className="border-b border-border bg-sidebar px-6 py-2 text-xs text-sidebar-foreground">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-sidebar-primary px-2.5 py-0.5 text-[10px] font-bold text-sidebar-primary-foreground">
-              Promo Spesial
+            <span className="rounded-full bg-sidebar-primary/20 border border-sidebar-primary/40 px-2.5 py-0.5 text-[10px] font-semibold text-sidebar-primary">
+              Penawaran Terbatas
             </span>
-            <span>Spinning Box diskon hingga 30 November 2026! Free photo printing & cutting.</span>
+            <span className="font-medium text-[11px] sm:text-xs">
+              Gratis Cetak & Pasang 16 Foto Kenangan · Promo Spesial hingga {PROMO_EXPIRY}
+            </span>
           </div>
-          <div className="hidden sm:flex items-center gap-4 text-sidebar-foreground/80">
+          <div className="hidden sm:flex items-center gap-3 text-sidebar-foreground/80 text-[11px]">
             <span>Charger Type-C & Lampu LED Warm</span>
-            <span>•</span>
-            <Link to="/login" className="hover:underline font-semibold">
+            <span>·</span>
+            <span>Garansi Pengiriman Aman</span>
+            <span>·</span>
+            <Link to="/login" className="hover:underline font-semibold text-sidebar-primary">
               Masuk Akun
             </Link>
           </div>
@@ -90,82 +82,78 @@ export function HomePage() {
       </div>
 
       {/* Main Brand Navigation */}
-      <header className="sticky top-0 z-30 border-b border-border bg-card/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-wood text-sm font-bold text-primary-foreground shadow-xs">
-              KSG
-            </span>
-            <div>
-              <div className="font-display text-xl font-bold text-primary leading-none">
-                Kayu Story
-              </div>
-              <div className="text-[10px] text-muted-foreground mt-0.5">
-                Every Wood Tells a Story
-              </div>
-            </div>
-          </Link>
+      <header className="sticky top-0 z-30 border-b border-border/80 bg-card/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-2.5">
+          <div className="flex items-center gap-8 lg:gap-10">
+            <Link to="/" className="flex items-center group shrink-0" title="Kayu Story — Every Wood Tells a Story">
+              <img
+                src="/kayu-story-logo.png"
+                alt="Kayu Story — Every Wood Tells a Story"
+                className="h-9 sm:h-10 w-auto object-contain transition group-hover:opacity-90"
+              />
+            </Link>
 
-          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-muted-foreground">
-            <a href="#video" className="hover:text-foreground transition flex items-center gap-1 text-primary">
-              <Play className="size-3 fill-primary/30 text-primary" />
-              <span>Video Demo</span>
-            </a>
-            <a href="#koleksi" className="hover:text-foreground transition">
-              Katalog Produk
-            </a>
-            <a href="#lineup" className="hover:text-foreground transition">
-              Varian Warna
-            </a>
-            <a href="#cara-pesan" className="hover:text-foreground transition">
-              Cara Kerja
-            </a>
-            <a href="#lacak" className="hover:text-foreground transition">
-              Lacak Pesanan
-            </a>
-            <a href="#testimoni" className="hover:text-foreground transition">
-              Ulasan ({reviews.length})
-            </a>
-          </nav>
+            <nav className="hidden lg:flex items-center gap-5 text-xs font-semibold text-muted-foreground">
+              <a href="#video" className="hover:text-foreground transition flex items-center gap-1.5">
+                <Play className="size-3 text-primary" />
+                <span>Video Workshop</span>
+              </a>
+              <a href="#koleksi" className="hover:text-foreground transition">
+                Koleksi Box
+              </a>
+              <a href="#lineup" className="hover:text-foreground transition">
+                Varian Kayu
+              </a>
+              <a href="#cara-pesan" className="hover:text-foreground transition">
+                Cara Pesan
+              </a>
+              <a href="#lacak" className="hover:text-foreground transition">
+                Lacak Pesanan
+              </a>
+              <a href="#testimoni" className="hover:text-foreground transition">
+                Ulasan Pembeli ({reviews.length})
+              </a>
+            </nav>
+          </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <Link
               to="/login"
-              className="rounded-full border border-border px-4 py-2 text-xs font-semibold hover:bg-muted transition"
+              className="rounded-full border border-border px-3.5 py-1.5 text-xs font-semibold hover:bg-muted transition text-foreground"
             >
-              Masuk Akun
+              Masuk
             </Link>
             <Link
               to="/toko"
-              className="inline-flex items-center gap-1.5 rounded-full bg-wood px-5 py-2 text-xs font-bold text-primary-foreground shadow-soft hover:opacity-95 transition"
+              className="inline-flex items-center gap-1.5 rounded-full bg-wood px-4 py-1.5 text-xs font-bold text-primary-foreground shadow-soft hover:opacity-95 transition"
             >
               <ShoppingBag className="size-3.5" />
-              <span>Pesan Sekarang</span>
+              <span>Pesan Kado</span>
             </Link>
           </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="mx-auto max-w-6xl px-6 py-14 md:py-20 grid items-center gap-12 md:grid-cols-2">
-        <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1 text-xs font-bold text-primary">
-            <Sparkles className="size-3.5" /> Product Catalog Resmi Kayu Story
+      <section className="mx-auto max-w-6xl px-6 pt-6 pb-12 md:pt-8 md:pb-14 grid items-center gap-8 md:gap-12 md:grid-cols-2">
+        <div className="space-y-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-3.5 py-1 text-xs font-semibold text-foreground/80">
+            <span className="size-1.5 rounded-full bg-wood"></span>
+            <span>Handcrafted Solid Wood Keepsake Box</span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-            Spinning Box: <span className="text-primary">Putar Kenangan</span> dalam Kilau Lampu Hangat.
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-bold leading-[1.18] text-foreground tracking-tight">
+            Putar Setiap Kenangan dalam Kilau Lampu Hangat.
           </h1>
 
-          <p className="text-base text-muted-foreground leading-relaxed">
-            Kotak kayu foto putar aesthetic dengan lampu LED dan colokan modern Type-C.
-            Pesan langsung, kustomisasi teks grafir ucapan, preview draft sebelum dipotong, dan terima kado siap berikan ke orang tercinta.
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-lg">
+            Kotak kado kayu berputar personal dengan mekanisme 360° yang halus, pencahayaan LED warm white, dan colokan modern Type-C. Sempurna untuk merayakan momen anniversary, wisuda, atau ulang tahun orang tercinta.
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <Link
               to="/toko"
-              className="inline-flex items-center gap-2 rounded-full bg-wood px-7 py-3.5 text-sm font-bold text-primary-foreground shadow-soft hover:opacity-95 transition"
+              className="inline-flex items-center gap-2 rounded-full bg-wood px-6 py-3 text-xs sm:text-sm font-bold text-primary-foreground shadow-soft hover:opacity-95 transition"
             >
               <span>Pilih Spinning Box Kamu</span>
               <ArrowRight className="size-4" />
@@ -173,75 +161,82 @@ export function HomePage() {
 
             <a
               href="#video"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3.5 text-sm font-semibold hover:bg-muted transition text-foreground"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4.5 py-3 text-xs sm:text-sm font-semibold hover:bg-muted transition text-foreground"
             >
-              <Play className="size-4 text-primary fill-primary/30" />
+              <Play className="size-4 text-primary fill-primary/20" />
               <span>Tonton Video Produk</span>
             </a>
 
             <a
               href="#koleksi"
-              className="inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-3.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition"
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-3 text-xs sm:text-sm font-semibold text-muted-foreground hover:text-foreground transition"
             >
-              Katalog & Harga
+              <span>Katalog & Spesifikasi</span>
             </a>
           </div>
 
           {/* Social Proof */}
-          <div className="pt-2 flex items-center gap-3 text-xs text-muted-foreground">
-            <div className="flex items-center gap-0.5">
-              {[1, 2, 3, 4, 5].map((s) => (
-                <Star key={s} className="size-4 fill-amber-400 text-amber-400" />
-              ))}
+          <div className="pt-2.5 border-t border-border/70 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+            <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-0.5">
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <Star key={s} className="size-3.5 fill-amber-400 text-amber-400" />
+                ))}
+              </div>
+              <span className="font-medium text-foreground">
+                Rating 5.0 / 5
+              </span>
             </div>
-            <span>
-              Rating <b>5.0 / 5</b> dari <b>{reviews.length}+ ulasan pembeli terverifikasi</b>
-            </span>
+            <span>·</span>
+            <span>Berdasarkan {reviews.length}+ ulasan pembeli terverifikasi</span>
+            <span>·</span>
+            <span className="text-primary font-medium">100% Buatan Pengrajin Lokal</span>
           </div>
         </div>
 
-        {/* Hero Image - Real Photo with Warm LED & Flowers */}
+        {/* Hero Image Showcase */}
         <div className="relative">
-          <div className="overflow-hidden rounded-3xl border border-border shadow-soft bg-black/5 aspect-square">
+          <div className="overflow-hidden rounded-3xl border border-border shadow-soft bg-black/5 aspect-square relative group">
             <img
               src="/spinning-box-pine-premium.jpg"
-              alt="Spinning Box Premium Kayu Story"
-              className="h-full w-full object-cover"
+              alt="Spinning Box Premium Kayu Pinus Solid Kayu Story"
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-102"
             />
           </div>
 
-          <div className="absolute -bottom-4 -left-4 rounded-2xl border border-border bg-card/95 p-4 shadow-soft backdrop-blur text-xs space-y-1">
-            <div className="font-bold flex items-center gap-1.5 text-accent">
-              <CheckCircle2 className="size-4" /> 100% Kayu Pinus Solid Alami
+          <div className="absolute -bottom-4 -left-4 rounded-2xl border border-border bg-card/95 p-4 shadow-soft backdrop-blur-md text-xs space-y-1">
+            <div className="font-bold flex items-center gap-1.5 text-foreground">
+              <span className="size-2 rounded-full bg-accent"></span>
+              <span>100% Kayu Pinus Solid Pilihan</span>
             </div>
-            <div className="text-muted-foreground">
-              Lampu LED Warm · Charger Type-C · Free Photo Printing
+            <div className="text-muted-foreground text-[11px]">
+              Lampu LED Warm White · Port Charger Type-C · Free Photo Printing
             </div>
           </div>
         </div>
       </section>
 
       {/* SECTION: VIDEO DEMO PRODUK (INSTAGRAM REEL) */}
-      <section id="video" className="border-t border-border bg-card/60 py-16">
-        <div className="mx-auto max-w-6xl px-6 space-y-10">
+      <section id="video" className="border-t border-border bg-card/50 py-12 md:py-16">
+        <div className="mx-auto max-w-6xl px-6 space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1 text-xs font-bold text-primary">
-              <Play className="size-3.5 fill-primary text-primary" /> Video Demo Nyata
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/50 px-3 py-1 text-xs font-semibold text-muted-foreground">
+              <Play className="size-3 text-primary" />
+              <span>Workshop & Mekanisme Putar</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold">
-              Lihat Spinning Box Berputar Nyata
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+              Mekanisme Putar Halus 360°
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Saksikan bagaimana kotak kayu kado berputar mulus, memancarkan cahaya LED warm yang syahdu, serta menampilkan foto-foto kenangan berharga Anda.
+              Saksikan bagaimana tuas kayu presisi memutar belasan foto kenangan berharga dengan pendaran cahaya LED warm yang syahdu.
             </p>
           </div>
 
-          <div className="grid gap-10 lg:grid-cols-[380px_1fr] items-center max-w-5xl mx-auto">
+          <div className="grid gap-8 lg:grid-cols-[380px_1fr] items-center max-w-5xl mx-auto">
             {/* Phone Mockup Frame for Instagram Reel */}
             <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[380px]">
-              {/* Outer Phone Shell */}
               <div className="relative rounded-[40px] border-4 border-foreground/15 bg-card p-3 shadow-2xl ring-1 ring-border">
-                {/* Phone Speaker Notch */}
+                {/* Speaker Notch */}
                 <div className="mx-auto mb-2 h-1.5 w-16 rounded-full bg-foreground/20" />
 
                 {/* Reel Iframe Container */}
@@ -256,84 +251,84 @@ export function HomePage() {
                   />
                 </div>
 
-                {/* Bottom Bar Indicator */}
+                {/* Home Indicator */}
                 <div className="mx-auto mt-2 h-1 w-24 rounded-full bg-foreground/20" />
               </div>
 
-              {/* Floating Instagram Reel Badge */}
+              {/* Instagram Button */}
               <a
                 href="https://www.instagram.com/reel/DXesKOaE-Gl/?utm_source=ig_web_copy_link"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute -bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-border bg-card/95 px-3.5 py-1.5 text-xs font-bold text-foreground shadow-soft backdrop-blur hover:bg-muted transition"
+                className="absolute -bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-border bg-card/95 px-4 py-1.5 text-xs font-semibold text-foreground shadow-soft backdrop-blur-md hover:bg-muted transition"
               >
-                <Instagram className="size-4 text-pink-500" />
+                <Instagram className="size-3.5 text-pink-600" />
                 <span>Buka di Instagram ↗</span>
               </a>
             </div>
 
             {/* Video Description & Highlights */}
-            <div className="space-y-6">
+            <div className="space-y-5">
               <div className="space-y-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                  Official Instagram Reels Showcase
+                  Kualitas Pengerjaan
                 </span>
-                <h3 className="font-display text-2xl font-bold">
-                  Bukan Sekadar Foto, Tapi Kenangan yang Bergerak Hidup
+                <h3 className="font-display text-xl sm:text-2xl font-bold">
+                  Setiap Putaran Menyimpan Cerita Indah
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Video di samping memperlihatkan mekanisme putar presisi hand-crafted dari workshop Kayu Story. Tuas kayu dapat diputar 360 derajat untuk memperlihatkan urutan foto spesial bersama pasangan, sahabat, atau keluarga.
+                  Video memperlihatkan mekanisme putar hand-crafted dari workshop Kayu Story. Tuas kayu dapat diputar 360 derajat untuk memperlihatkan urutan foto spesial bersama pasangan, sahabat, atau keluarga secara berurutan.
                 </p>
               </div>
 
               {/* Feature Highlights Grid */}
-              <div className="grid gap-4 sm:grid-cols-2 text-xs">
-                <div className="rounded-2xl border border-border bg-secondary/40 p-4 space-y-1.5">
+              <div className="grid gap-3 sm:grid-cols-2 text-xs">
+                <div className="rounded-2xl border border-border bg-card p-3.5 space-y-1 shadow-xs">
                   <div className="font-bold flex items-center gap-2 text-foreground">
                     <RotateCcw className="size-4 text-primary" />
-                    <span>Mekanisme Putar Halus</span>
+                    <span>Mekanisme Putar Presisi</span>
                   </div>
                   <p className="text-muted-foreground text-[11px] leading-relaxed">
-                    Tuas samping kayu mulus, dapat menampung hingga 15–16 cetakan foto kenangan tanpa macet.
+                    Tuas samping kayu halus, memutar hingga 15–16 cetakan foto kenangan tanpa macet.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-border bg-secondary/40 p-4 space-y-1.5">
+                <div className="rounded-2xl border border-border bg-card p-3.5 space-y-1 shadow-xs">
                   <div className="font-bold flex items-center gap-2 text-foreground">
-                    <Sparkles className="size-4 text-amber-500" />
+                    <span className="size-2 rounded-full bg-amber-400"></span>
                     <span>Lampu LED Warm White</span>
                   </div>
                   <p className="text-muted-foreground text-[11px] leading-relaxed">
-                    Pendaran lampu estetik di dalam box menciptakan suasana hangat dan romantis di ruangan tidur atau meja kerja.
+                    Pendaran lampu estetik di dalam box menciptakan suasana hangat dan tenang di ruangan kamar.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-border bg-secondary/40 p-4 space-y-1.5">
+                <div className="rounded-2xl border border-border bg-card p-3.5 space-y-1 shadow-xs">
                   <div className="font-bold flex items-center gap-2 text-foreground">
                     <Zap className="size-4 text-accent" />
                     <span>Charger Port Type-C</span>
                   </div>
                   <p className="text-muted-foreground text-[11px] leading-relaxed">
-                    Praktis dan modern! Cukup hubungkan kabel charger Type-C untuk menyalakan lampu LED.
+                    Praktis dan modern tanpa repot ganti baterai, cukup hubungkan kabel charger Type-C.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-border bg-secondary/40 p-4 space-y-1.5">
+                <div className="rounded-2xl border border-border bg-card p-3.5 space-y-1 shadow-xs">
                   <div className="font-bold flex items-center gap-2 text-foreground">
-                    <CheckCircle2 className="size-4 text-primary" />
-                    <span>Gratis Cetak & Potong Foto</span>
+                    <Check className="size-4 text-primary" />
+                    <span>Gratis Cetak & Pasang Foto</span>
                   </div>
                   <p className="text-muted-foreground text-[11px] leading-relaxed">
-                    Kirimkan foto Anda, tim kami akan mencetak kertas foto tajam dan memasangnya langsung di dalam box.
+                    Kirimkan foto Anda, tim kami akan mencetak di kertas foto tebal dan memasangnya siap berputar.
                   </p>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-1 flex flex-wrap items-center gap-3">
                 <Link
                   to="/toko"
-                  className="inline-flex items-center gap-2 rounded-full bg-wood px-6 py-3 text-xs font-bold text-primary-foreground shadow-soft hover:opacity-95 transition"
+                  className="inline-flex items-center gap-2 rounded-full bg-wood px-6 py-2.5 text-xs font-bold text-primary-foreground shadow-soft hover:opacity-95 transition"
                 >
                   <ShoppingBag className="size-4" />
                   <span>Pesan Spinning Box Sekarang</span>
@@ -343,7 +338,7 @@ export function HomePage() {
                   href="https://www.instagram.com/reel/DXesKOaE-Gl/?utm_source=ig_web_copy_link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-xs font-semibold text-foreground hover:bg-muted transition"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4.5 py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition"
                 >
                   <Instagram className="size-4 text-pink-600" />
                   <span>Tonton di Instagram Reels ↗</span>
@@ -355,50 +350,55 @@ export function HomePage() {
       </section>
 
       {/* SECTION: KOLEKSI RESMI (SPINNING BOX PREMIUM & LITE) */}
-      <section id="koleksi" className="border-t border-border bg-secondary/30 py-16">
-        <div className="mx-auto max-w-6xl px-6 space-y-10">
+      <section id="koleksi" className="border-t border-border bg-secondary/30 py-12 md:py-16">
+        <div className="mx-auto max-w-6xl px-6 space-y-8">
           <div className="text-center max-w-xl mx-auto space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-primary">
               Katalog Produk
             </span>
-            <h2 className="font-display text-3xl font-bold">Koleksi Resmi Spinning Box</h2>
-            <p className="text-xs text-muted-foreground">
-              Setiap box dilengkapi mekanisme putar halus, lampu LED hangat, dan colokan charger Type-C.
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+              Pilihan Koleksi Spinning Box
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              Tersedia 2 pilihan varian dengan spesifikasi material kayu dan kapasitas yang dirancang khusus.
             </p>
 
-            <div className="pt-2 inline-flex items-center gap-2 rounded-full bg-amber-500/15 border border-amber-500/25 px-4 py-1.5 text-xs font-semibold text-amber-900 dark:text-amber-200">
-              <Clock className="size-3.5 text-amber-600" />
+            <div className="pt-1 inline-flex items-center gap-2 rounded-full bg-card border border-border px-4 py-1.5 text-xs font-semibold text-foreground shadow-xs">
+              <Clock className="size-3.5 text-primary" />
               <span>Harga promo berlaku hingga <b>{PROMO_EXPIRY}</b></span>
             </div>
           </div>
 
           {/* 2 Main Product Cards */}
-          <div className="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
+          <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
             {products.map((p) => (
               <div
                 key={p.id}
-                className="overflow-hidden rounded-3xl border-2 border-border bg-card shadow-soft flex flex-col justify-between transition hover:-translate-y-1 hover:border-primary/50"
+                className="overflow-hidden rounded-3xl border border-border bg-card shadow-soft flex flex-col justify-between transition hover:-translate-y-1 hover:border-primary/50"
               >
                 <div>
                   <div className="aspect-[4/3] bg-black/5 overflow-hidden relative">
                     <img
                       src={p.imageUrl}
                       alt={p.name}
-                      className="h-full w-full object-cover hover:scale-105 transition duration-300"
+                      className="h-full w-full object-cover transition duration-300 hover:scale-103"
                     />
-                    <span className="absolute top-3 left-3 rounded-full bg-card/90 px-3 py-1 text-xs font-bold shadow-xs">
+                    <span className="absolute top-3 left-3 rounded-full bg-card/95 border border-border/80 px-3 py-1 text-xs font-semibold shadow-xs">
                       {p.tag}
                     </span>
                   </div>
 
-                  <div className="p-6 space-y-3">
-                    <div className="flex items-baseline justify-between">
-                      <h3 className="font-display text-xl font-bold">{p.name}</h3>
-                      <div className="text-right">
+                  <div className="p-5 space-y-3">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <div>
+                        <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">{p.name}</h3>
+                        <span className="text-[11px] text-muted-foreground">{p.material}</span>
+                      </div>
+                      <div className="text-right shrink-0">
                         <div className="font-display text-2xl font-bold text-primary">
                           {rupiah(p.price)}
                         </div>
-                        <div className="text-xs text-destructive line-through">
+                        <div className="text-xs text-muted-foreground line-through">
                           {rupiah(p.normalPrice)}
                         </div>
                       </div>
@@ -406,7 +406,7 @@ export function HomePage() {
 
                     <p className="text-xs text-muted-foreground leading-relaxed">{p.desc}</p>
 
-                    <div className="space-y-2 pt-3 border-t border-border text-xs text-muted-foreground">
+                    <div className="space-y-1.5 pt-2.5 border-t border-border text-xs text-foreground/80">
                       {p.features.map((feat, i) => (
                         <div key={i} className="flex items-center gap-2">
                           <Check className="size-3.5 text-accent shrink-0" />
@@ -417,12 +417,12 @@ export function HomePage() {
                   </div>
                 </div>
 
-                <div className="p-6 pt-0">
+                <div className="p-5 pt-0">
                   <Link
                     to="/toko"
-                    className="w-full rounded-2xl bg-wood py-3 text-center text-xs font-bold text-primary-foreground shadow-xs flex items-center justify-center gap-2 hover:opacity-95 transition"
+                    className="w-full rounded-2xl bg-wood py-2.5 text-center text-xs font-bold text-primary-foreground shadow-xs flex items-center justify-center gap-2 hover:opacity-95 transition"
                   >
-                    <span>Pesan {p.name} Sekarang</span>
+                    <span>Pesan {p.name}</span>
                     <ArrowRight className="size-4" />
                   </Link>
                 </div>
@@ -433,107 +433,111 @@ export function HomePage() {
       </section>
 
       {/* SECTION: 4 VARIAN WARNA LINEUP SHOWCASE */}
-      <section id="lineup" className="mx-auto max-w-6xl px-6 py-16 space-y-8">
+      <section id="lineup" className="mx-auto max-w-6xl px-6 py-12 md:py-16 space-y-8">
         <div className="text-center max-w-xl mx-auto space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-primary">
-            Perbandingan Varian
+            Katalog Warna & Bahan
           </span>
-          <h2 className="font-display text-3xl font-bold">4 Pilihan Varian Kayu & Warna</h2>
-          <p className="text-xs text-muted-foreground">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+            4 Varian Kayu & Warna Estetik
+          </h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">
             Disesuaikan dengan selera estetika dan nuansa ruangan kamar atau meja kerjamu.
           </p>
         </div>
 
         {/* Real Lineup Photo Banner */}
-        <div className="rounded-3xl border-2 border-border bg-card p-6 shadow-soft space-y-6">
+        <div className="rounded-3xl border border-border bg-card p-5 shadow-soft space-y-5">
           <div className="rounded-2xl overflow-hidden border border-border bg-black/5">
             <img
               src="/spinning-box-lineup.jpg"
-              alt="Perbandingan 4 Varian Spinning Box"
+              alt="Perbandingan 4 Varian Spinning Box: Pine Wood, Brown Oak, Frosty White Oak, Walnut Supreme"
               className="w-full h-auto object-cover"
             />
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-            <div className="rounded-2xl bg-secondary/50 p-4 space-y-1">
-              <span className="text-[10px] font-bold text-primary uppercase">Model Premium</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div className="rounded-2xl bg-secondary/40 p-3.5 space-y-1 border border-border/60">
+              <span className="text-[10px] font-bold text-primary uppercase tracking-wider">Kayu Solid Premium</span>
               <div className="font-display font-bold text-sm text-foreground">Pine Wood</div>
-              <p className="text-[11px] text-muted-foreground">
-                100% Kayu Pinus Solid alami bertekstur hangat
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                100% Kayu Pinus Solid alami bertekstur serat hangat
               </p>
-              <div className="pt-2 font-bold text-primary">{rupiah(279000)}</div>
+              <div className="pt-1.5 font-bold text-primary">{rupiah(279000)}</div>
             </div>
 
-            <div className="rounded-2xl bg-secondary/50 p-4 space-y-1">
-              <span className="text-[10px] font-bold text-muted-foreground uppercase">Model Lite</span>
+            <div className="rounded-2xl bg-secondary/40 p-3.5 space-y-1 border border-border/60">
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Model Lite</span>
               <div className="font-display font-bold text-sm text-foreground">Brown Oak</div>
-              <p className="text-[11px] text-muted-foreground">
-                Nuansa cokelat kayu klasik elegan
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                Nuansa serat kayu cokelat natural yang hangat & elegan
               </p>
-              <div className="pt-2 font-bold text-primary">{rupiah(229000)}</div>
+              <div className="pt-1.5 font-bold text-primary">{rupiah(229000)}</div>
             </div>
 
-            <div className="rounded-2xl bg-secondary/50 p-4 space-y-1">
-              <span className="text-[10px] font-bold text-muted-foreground uppercase">Model Lite</span>
+            <div className="rounded-2xl bg-secondary/40 p-3.5 space-y-1 border border-border/60">
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Model Lite</span>
               <div className="font-display font-bold text-sm text-foreground">Frosty White Oak</div>
-              <p className="text-[11px] text-muted-foreground">
-                Warna putih abu bersih minimalis modern
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                Warna putih abu bersih minimalis bernuansa modern
               </p>
-              <div className="pt-2 font-bold text-primary">{rupiah(229000)}</div>
+              <div className="pt-1.5 font-bold text-primary">{rupiah(229000)}</div>
             </div>
 
-            <div className="rounded-2xl bg-secondary/50 p-4 space-y-1">
-              <span className="text-[10px] font-bold text-muted-foreground uppercase">Model Lite</span>
+            <div className="rounded-2xl bg-secondary/40 p-3.5 space-y-1 border border-border/60">
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Model Lite</span>
               <div className="font-display font-bold text-sm text-foreground">Walnut Supreme</div>
-              <p className="text-[11px] text-muted-foreground">
-                Nuansa hitam espresso mewah berkelas
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                Nuansa cokelat pekat espresso mewah berkelas
               </p>
-              <div className="pt-2 font-bold text-primary">{rupiah(229000)}</div>
+              <div className="pt-1.5 font-bold text-primary">{rupiah(229000)}</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* SECTION: CARA PEMESANAN */}
-      <section id="cara-pesan" className="border-t border-border bg-secondary/30 py-16 space-y-12">
+      <section id="cara-pesan" className="border-t border-border bg-secondary/30 py-12 md:py-16 space-y-8">
         <div className="text-center max-w-xl mx-auto space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-primary">
-            Cara Pesan
+            Alur Pemesanan
           </span>
-          <h2 className="font-display text-3xl font-bold">4 Langkah Mudah Memesan</h2>
-          <p className="text-xs text-muted-foreground">
-            Pesan langsung tanpa bolak-balik chat WhatsApp. Cek ongkir otomatis dan review desain online.
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+            4 Langkah Mudah Memesan Kado
+          </h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            Pesan langsung secara online, kustomisasi foto & ucapan, dan pantau pengiriman secara transparan.
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="max-w-6xl mx-auto px-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
               num: "01",
-              title: "Pilih Model Box",
-              desc: "Pilih Spinning Box Premium (Kayu Pinus Solid) atau Spinning Box Lite (Plywood 3 warna).",
+              title: "Pilih Varian Box",
+              desc: "Pilih Spinning Box Premium (Kayu Pinus Solid) atau Spinning Box Lite (3 varian warna estetik).",
             },
             {
               num: "02",
-              title: "Teks Grafir & Foto",
-              desc: "Ketik ucapan kenangan untuk diukir di tutup box dan unggah foto terbaikmu.",
+              title: "Unggah 16 Foto & Teks",
+              desc: "Ketik teks ukiran kustom (khusus Premium) dan unggah 16 foto kenangan langsung di website.",
             },
             {
               num: "03",
               title: "Review Draft Desain",
-              desc: "Desainer kami menyusun layout mockup kayu. Kamu bisa setujui langsung atau minta revisi.",
+              desc: "Tim kami menyusun layout mockup ukiran kayu. Anda dapat menyetujui langsung atau meminta revisi.",
             },
             {
               num: "04",
               title: "Produksi & Kirim Aman",
-              desc: "Kayu dirakit presisi, dites lampu LED-nya, dikemas bubble wrap tebal, dan dikirim via JNE/J&T.",
+              desc: "Kotak dirakit presisi, dites lampu LED-nya, dikemas bubble wrap tebal, dan dikirim via ekspedisi.",
             },
           ].map((step) => (
             <div
               key={step.num}
-              className="rounded-3xl border border-border bg-card p-6 shadow-soft space-y-3 relative overflow-hidden"
+              className="rounded-3xl border border-border bg-card p-5 shadow-soft space-y-2.5 relative overflow-hidden"
             >
-              <span className="font-display text-4xl font-bold text-primary/20">
+              <span className="font-display text-3xl font-bold text-primary/25">
                 {step.num}
               </span>
               <h3 className="font-display text-base font-bold text-foreground">
@@ -548,32 +552,34 @@ export function HomePage() {
       </section>
 
       {/* SECTION: TRACK ORDER WIDGET */}
-      <section id="lacak" className="mx-auto max-w-3xl px-6 py-16 text-center space-y-6">
+      <section id="lacak" className="mx-auto max-w-3xl px-6 py-12 md:py-16 text-center space-y-5">
         <span className="text-xs font-bold uppercase tracking-wider text-primary">
-          Lacak Pesanan
+          Layanan Pelanggan
         </span>
-        <h2 className="font-display text-3xl font-bold">Lacak Status Pesananmu</h2>
-        <p className="text-xs text-muted-foreground">
-          Masukkan kode pesanan (contoh: <b>KSG-0143</b>) untuk melihat progress desain dan nomor resi pengiriman.
+        <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+          Lacak Status Pesanan Kamu
+        </h2>
+        <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto">
+          Masukkan kode pesanan Anda (contoh: <b>KSG-0143</b>) untuk melihat proses pengerjaan dan nomor resi pengiriman kurir.
         </p>
 
         <form
           onSubmit={handleTrackSubmit}
-          className="flex flex-col sm:flex-row items-center gap-3 max-w-md mx-auto"
+          className="flex flex-col sm:flex-row items-center gap-3 max-w-md mx-auto pt-2"
         >
           <div className="relative w-full">
-            <Search className="absolute left-3.5 top-3 size-4 text-muted-foreground" />
+            <Search className="absolute left-3.5 top-3.5 size-4 text-muted-foreground" />
             <input
               type="text"
               value={trackCode}
               onChange={(e) => setTrackCode(e.target.value)}
               placeholder="Masukkan Kode Pesanan (cth: KSG-0143)"
-              className="input pl-10 text-xs font-mono font-bold"
+              className="input pl-10 text-xs font-mono font-bold py-2.5"
             />
           </div>
           <button
             type="submit"
-            className="w-full sm:w-auto rounded-full bg-wood px-6 py-2.5 text-xs font-bold text-primary-foreground shadow-soft hover:opacity-95 whitespace-nowrap"
+            className="w-full sm:w-auto rounded-full bg-wood px-6 py-2.5 text-xs font-bold text-primary-foreground shadow-soft hover:opacity-95 whitespace-nowrap transition"
           >
             Lacak Pesanan →
           </button>
@@ -581,29 +587,31 @@ export function HomePage() {
       </section>
 
       {/* SECTION: ULASAN PEMBELI */}
-      <section id="testimoni" className="border-t border-border bg-secondary/30 py-16 space-y-10">
+      <section id="testimoni" className="border-t border-border bg-secondary/30 py-12 md:py-16 space-y-8">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div className="space-y-1">
               <span className="text-xs font-bold uppercase tracking-wider text-primary">
                 Ulasan Pembeli
               </span>
-              <h2 className="font-display text-3xl font-bold">Kata Mereka yang Sudah Membeli</h2>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                Kata Mereka yang Telah Memesan
+              </h2>
             </div>
 
             <Link
               to="/toko"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2 text-xs font-semibold hover:bg-muted"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold hover:bg-muted transition text-foreground"
             >
               Lihat Semua Ulasan di Toko →
             </Link>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {reviews.slice(0, 4).map((rev) => (
               <div
                 key={rev.id}
-                className="rounded-3xl border border-border bg-card p-6 shadow-soft space-y-3 flex flex-col justify-between"
+                className="rounded-3xl border border-border bg-card p-5 shadow-soft space-y-2.5 flex flex-col justify-between"
               >
                 <div className="space-y-2">
                   <div className="flex items-center gap-0.5">
@@ -611,7 +619,7 @@ export function HomePage() {
                       <Star key={si} className="size-3.5 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
-                  <div className="inline-block rounded bg-secondary px-2 py-0.5 text-[10px] font-bold text-primary">
+                  <div className="inline-block rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-bold text-primary border border-border/60">
                     {rev.productName}
                   </div>
                   <p className="text-xs text-foreground/80 leading-relaxed italic">
@@ -619,9 +627,9 @@ export function HomePage() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-border/60">
-                  <div className="font-bold text-xs">{rev.userName}</div>
-                  <div className="text-[10px] text-muted-foreground">{rev.date}</div>
+                <div className="pt-2.5 border-t border-border/60">
+                  <div className="font-bold text-xs text-foreground">{rev.userName}</div>
+                  <div className="text-[10px] text-muted-foreground">{rev.date} · Pembeli Terverifikasi</div>
                 </div>
               </div>
             ))}
@@ -629,85 +637,48 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="mt-auto border-t border-border bg-card py-12 text-xs text-muted-foreground">
+      {/* Professional Brand Footer */}
+      <footer className="mt-auto border-t border-border bg-card py-10 text-xs text-muted-foreground">
         <div className="mx-auto max-w-6xl px-6 grid gap-8 md:grid-cols-4">
           <div className="space-y-3 md:col-span-2">
-            <div className="font-display text-lg font-bold text-primary">Kayu Story</div>
-            <p className="text-xs leading-relaxed max-w-sm">
-              Every Wood Tells a Story. Studio kerajinan kado kayu personal berbasis di Malang, Jawa Timur. Menghadirkan Spinning Box kayu pinus solid presisi tinggi.
+            <Link to="/" className="inline-block">
+              <img
+                src="/kayu-story-logo.png"
+                alt="Kayu Story — Every Wood Tells a Story"
+                className="h-9 w-auto object-contain mb-1"
+              />
+            </Link>
+            <p className="text-xs leading-relaxed max-w-sm text-muted-foreground">
+              Studio kerajinan kado kayu personal berbasis di Malang, Jawa Timur. Menghadirkan kotak kenangan putar presisi berbahan kayu solid alami dengan sentuhan lampu LED hangat.
             </p>
-            <div className="text-[11px] text-muted-foreground">
-              WhatsApp: 0857-1933-6790 · Jam Operasional: 08.00 - 17.00 WIB
+            <div className="text-[11px] text-muted-foreground pt-1 space-y-1">
+              <div>WhatsApp: 0857-1933-6790 · Jam Operasional: 08.00 - 17.00 WIB</div>
+              <div>Workshop: Malang, Jawa Timur, Indonesia</div>
             </div>
           </div>
 
           <div className="space-y-2">
-            <div className="font-bold text-foreground uppercase text-[11px]">Navigasi</div>
-            <div><a href="#video" className="hover:underline">Video Produk (Reel)</a></div>
-            <div><a href="#koleksi" className="hover:underline">Katalog Produk</a></div>
-            <div><a href="#lineup" className="hover:underline">Varian Warna</a></div>
-            <div><a href="#cara-pesan" className="hover:underline">Cara Pemesanan</a></div>
-            <div><Link to="/toko" className="hover:underline">Pesan Kado</Link></div>
+            <div className="font-bold text-foreground uppercase tracking-wider text-[11px]">Koleksi Kado</div>
+            <div><a href="#koleksi" className="hover:text-foreground transition">Spinning Box Premium</a></div>
+            <div><a href="#koleksi" className="hover:text-foreground transition">Spinning Box Lite</a></div>
+            <div><a href="#lineup" className="hover:text-foreground transition">Varian Kayu & Warna</a></div>
+            <div><Link to="/toko" className="hover:text-foreground transition">Pesan Kado Sekarang</Link></div>
           </div>
 
           <div className="space-y-2">
-            <div className="font-bold text-foreground uppercase text-[11px]">Akses Portal</div>
-            <div><Link to="/login" className="hover:underline">Login Pelanggan</Link></div>
-            <div><Link to="/login" className="hover:underline">Login Staff Admin</Link></div>
-            <div>
-              <button
-                onClick={() => setShowDocModal(true)}
-                className="text-left text-primary font-semibold hover:underline"
-              >
-                Dokumentasi Alur BPMN (MSI)
-              </button>
-            </div>
+            <div className="font-bold text-foreground uppercase tracking-wider text-[11px]">Bantuan & Akun</div>
+            <div><a href="#cara-pesan" className="hover:text-foreground transition">Cara Pemesanan</a></div>
+            <div><a href="#lacak" className="hover:text-foreground transition">Lacak Status Pesanan</a></div>
+            <div><Link to="/login" className="hover:text-foreground transition">Masuk Akun Pelanggan</Link></div>
+            <div><Link to="/login" className="hover:text-foreground transition">Portal Staff Admin</Link></div>
           </div>
         </div>
 
-        <div className="mx-auto max-w-6xl px-6 mt-8 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
-          <span>© 2026 Kayu Story. All rights reserved.</span>
-          <button
-            onClick={() => setShowDocModal(true)}
-            className="text-muted-foreground hover:text-foreground underline"
-          >
-            Lihat Diagram BPMN Swimlane Resmi
-          </button>
+        <div className="mx-auto max-w-6xl px-6 mt-8 pt-5 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
+          <span>© 2026 Kayu Story · Every Wood Tells a Story. All rights reserved.</span>
+          <span className="text-muted-foreground">Crafted with care in Indonesia</span>
         </div>
       </footer>
-
-      {/* BPMN Documentation Modal */}
-      {showDocModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto"
-          onClick={() => setShowDocModal(false)}
-        >
-          <div
-            className="relative max-w-5xl w-full max-h-[90vh] overflow-y-auto rounded-3xl bg-card p-6 sm:p-8 shadow-2xl border border-border"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-border pb-4 mb-6">
-              <div>
-                <h3 className="font-display text-xl font-bold">
-                  Dokumentasi Pemodelan Proses Bisnis (BPMN 2.0)
-                </h3>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Tugas Besar Manajemen Sistem Informasi (MSI) · Kelompok 4 · Kelas T3B
-                </p>
-              </div>
-              <button
-                onClick={() => setShowDocModal(false)}
-                className="flex size-8 items-center justify-center rounded-full hover:bg-muted font-bold text-lg"
-              >
-                ✕
-              </button>
-            </div>
-
-            <BpmnWorkflowView />
-          </div>
-        </div>
-      )}
     </div>
   );
 }

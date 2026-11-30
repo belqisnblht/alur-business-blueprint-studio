@@ -472,27 +472,21 @@ export function TokoPage() {
     <div className="min-h-screen bg-background font-sans text-foreground flex flex-col">
       {/* Toast Alert */}
       {toastMsg && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-2xl bg-foreground px-4 py-3 text-xs font-bold text-background shadow-soft">
-          <Sparkles className="size-4 text-amber-400" />
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-2xl bg-foreground px-4 py-3 text-xs font-semibold text-background shadow-soft">
+          <CheckCircle2 className="size-4 text-emerald-400" />
           <span>{toastMsg}</span>
         </div>
       )}
 
       {/* Top Store Header */}
       <header className="sticky top-0 z-30 border-b border-border bg-card/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
-          <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-wood text-sm font-bold text-primary-foreground shadow-xs">
-              KSG
-            </span>
-            <div>
-              <div className="font-display text-lg font-bold text-primary leading-none">
-                Kayu Story
-              </div>
-              <div className="text-[10px] text-muted-foreground mt-0.5">
-                Every Wood Tells a Story
-              </div>
-            </div>
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-2.5">
+          <Link to="/" className="flex items-center gap-3 group" title="Kayu Story — Every Wood Tells a Story">
+            <img
+              src="/kayu-story-logo.png"
+              alt="Kayu Story — Every Wood Tells a Story"
+              className="h-9 sm:h-10 w-auto object-contain transition group-hover:opacity-90"
+            />
           </Link>
 
           {/* Navigation Links */}
@@ -558,12 +552,12 @@ export function TokoPage() {
       </header>
 
       {/* Main Container */}
-      <main className="flex-1 mx-auto w-full max-w-6xl px-6 py-8">
+      <main className="flex-1 mx-auto w-full max-w-6xl px-6 py-6">
         {/* VIEW 1: PESAN KADO BARU */}
         {activeTab === "pesan" && (
           <div>
             {/* Step Wizard Bar */}
-            <div className="mb-8 max-w-3xl mx-auto">
+            <div className="mb-5 max-w-3xl mx-auto">
               <div className="grid grid-cols-4 gap-2">
                 {[
                   "1. Pilih Produk",
@@ -911,7 +905,7 @@ export function TokoPage() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                            <Sparkles className="size-3.5 text-primary" />
+                            <Check className="size-3.5 text-primary" />
                             <span>3. Grafir/Ukir Tulisan di Spinning Box (Khusus Premium)</span>
                           </div>
                           <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -963,7 +957,7 @@ export function TokoPage() {
                           >
                             <div className="space-y-1">
                               <div className="font-bold text-xs flex items-center gap-1.5 text-primary">
-                                <Sparkles className="size-3.5 fill-primary" />
+                                <Check className="size-3.5 text-primary" />
                                 <span>Tambah Grafir (+Rp50.000)</span>
                                 {grafirOption === "grafir" && (
                                   <Check className="size-3.5 text-primary" />
@@ -1024,8 +1018,8 @@ export function TokoPage() {
                           Spinning box memuat 16 foto kenangan yang akan dicetak presisi dan dirakit berputar di dalam box.
                         </p>
                       </div>
-                      <div className="inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1 text-xs font-bold text-primary">
-                        <Sparkles className="size-3.5" /> 16/16 Slot Foto Terisi
+                      <div className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3.5 py-1 text-xs font-semibold text-primary border border-border/60">
+                        <Check className="size-3.5 text-accent" /> 16/16 Slot Foto Terisi
                       </div>
                     </div>
 
@@ -1101,7 +1095,7 @@ export function TokoPage() {
                           </div>
 
                           <div className="rounded-2xl bg-muted/40 p-3 text-[11px] text-muted-foreground flex items-center gap-2">
-                            <Sparkles className="size-4 text-amber-500 shrink-0" />
+                            <RotateCcw className="size-3.5 text-primary shrink-0" />
                             <span>
                               <b>Urutan Foto:</b> Foto #1 adalah foto depan. Putar tuas box untuk melihat foto #2 hingga #16 berputar secara berurutan.
                             </span>
@@ -1113,7 +1107,7 @@ export function TokoPage() {
                           <div className="rounded-3xl border border-border bg-card p-5 space-y-3 shadow-soft">
                             <div className="flex items-center justify-between">
                               <label className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
-                                <Sparkles className="size-3.5 text-primary" />
+                                <Check className="size-3.5 text-primary" />
                                 <span>Teks Ukiran Grafir Laser (+Rp50.000)</span>
                               </label>
                               <span className="text-[11px] text-muted-foreground">{customText.length}/35 Karakter</span>
@@ -1605,9 +1599,9 @@ export function TokoPage() {
                     </div>
                   </div>
 
-                  <div className="mt-6 rounded-2xl bg-secondary/50 p-4 space-y-2 text-[11px] text-muted-foreground">
+                  <div className="mt-6 rounded-2xl bg-secondary/50 p-4 space-y-2 text-[11px] text-muted-foreground border border-border/60">
                     <div className="font-bold text-foreground flex items-center gap-1.5">
-                      <Sparkles className="size-3.5 text-primary" /> Keunggulan Kayu Story:
+                      <ShieldCheck className="size-3.5 text-primary" /> Jaminan Kualitas Kayu Story:
                     </div>
                     <div>• 100% Kayu Pinus Solid / HPL Presisi</div>
                     <div>• Charger Type-C modern & Lampu LED</div>
@@ -2601,8 +2595,11 @@ export function TokoPage() {
       )}
 
       {/* Footer */}
-      <footer className="border-t border-border bg-card py-6 text-center text-xs text-muted-foreground">
-        © 2026 Kayu Story · Every Wood Tells a Story
+      <footer className="border-t border-border bg-card py-6 text-center text-xs text-muted-foreground flex flex-col items-center justify-center gap-2">
+        <Link to="/" className="inline-block opacity-75 hover:opacity-100 transition">
+          <img src="/kayu-story-logo.png" alt="Kayu Story" className="h-6 w-auto object-contain" />
+        </Link>
+        <span>© 2026 Kayu Story · Every Wood Tells a Story</span>
       </footer>
     </div>
   );

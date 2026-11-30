@@ -21,11 +21,11 @@ const hero = kayuAsset.url;
 export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
-      { title: "Masuk Akun — Kayu Story Gift" },
+      { title: "Masuk Akun — Kayu Story" },
       {
         name: "description",
         content:
-          "Masuk ke akun pelanggan untuk memesan dan melacak kado kayu kustom, atau akses portal staff admin Kayu Story Gift.",
+          "Masuk ke akun pelanggan untuk memesan dan melacak kado kayu kustom, atau akses portal staff admin Kayu Story.",
       },
     ],
   }),
@@ -95,13 +95,14 @@ export function LoginPage() {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground flex flex-col justify-between">
       {/* Top Simple Header */}
-      <header className="border-b border-border bg-card/80 backdrop-blur py-4 px-6">
+      <header className="border-b border-border bg-card/80 backdrop-blur py-3 px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-xl bg-wood text-sm font-bold text-primary-foreground shadow-xs">
-              KSG
-            </span>
-            <span className="font-display text-xl font-bold text-primary">Kayu Story Gift</span>
+          <Link to="/" className="flex items-center gap-2 group" title="Kayu Story — Every Wood Tells a Story">
+            <img
+              src="/kayu-story-logo.png"
+              alt="Kayu Story — Every Wood Tells a Story"
+              className="h-8 sm:h-9 w-auto object-contain transition group-hover:opacity-90"
+            />
           </Link>
           <Link
             to="/"
@@ -116,9 +117,16 @@ export function LoginPage() {
       <main className="my-auto py-12 px-6 flex items-center justify-center">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center space-y-2">
-            <h1 className="font-display text-3xl font-bold">Selamat Datang</h1>
+            <div className="flex justify-center mb-1">
+              <img
+                src="/kayu-story-logo.png"
+                alt="Kayu Story"
+                className="h-10 w-auto object-contain"
+              />
+            </div>
+            <h1 className="font-display text-2xl font-bold">Selamat Datang</h1>
             <p className="text-sm text-muted-foreground">
-              Pilih akses masuk untuk melanjutkan ke layanan Kayu Story Gift
+              Pilih akses masuk untuk melanjutkan ke layanan Kayu Story
             </p>
           </div>
 
@@ -282,7 +290,7 @@ export function LoginPage() {
 
       {/* Simple Footer */}
       <footer className="border-t border-border py-4 text-center text-xs text-muted-foreground">
-        © 2026 Kayu Story Gift · Crafting Memories in Solid Wood
+        © 2026 Kayu Story · Every Wood Tells a Story
       </footer>
     </div>
   );
